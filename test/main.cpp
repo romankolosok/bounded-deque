@@ -7,96 +7,106 @@ int count = 1;
 
 
 template<typename T>
-void deque_push(bounded_deque<T>& bd, const vector<T>& front = {}, const vector<T>& back = {}, bool reset = true, bool reverse = false){
-    cout << "DEQUE PUSH #" << (count) << " BEGIN: \n";
-    bd.printDeque();
-    cout << "<deque size: " << bd.size() << ">\n";
-    cout << "<front index: " << bd.front_index() << ">\n";
+void deque_push(bounded_deque<T>& bd, const vector<T>& front = {}, const vector<T>& back = {},
+                bool reset = true, bool reverse = false, bool verbose = true){
+    cout << (verbose?"DEQUE PUSH #" + to_string(count) + " BEGIN: \n":"");
+    if(verbose)
+        bd.printDeque();
+    cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+    cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
     if(!reverse){
         if(!front.empty()) {
             for (const auto& x: front) {
-                cout << "//Pushing " << x << " to front" << endl;
+                cout << (verbose?"//Pushing " + to_string(x) + " to front\n":"");
                 bd.push_front(x);
             }
-            cout << "<deque size: " << bd.size() << ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
         if(!back.empty()) {
             for (const auto& x: back) {
-                cout << "//Pushing " << x << " to back" << endl;
+                cout << (verbose?"//Pushing " + to_string(x) + " to back\n":"");
                 bd.push_back(x);
             }
-            cout << "<deque size: " << bd.size() << ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
     } else {
         if(!back.empty()) {
             for (const auto& x: back) {
-                cout << "//Pushing " << x << " to back" << endl;
+                cout << (verbose?"//Pushing " + to_string(x) + " to back\n":"");
                 bd.push_back(x);
             }
-            cout << "<deque size: " << bd.size() << ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
         if(!front.empty()) {
             for (const auto& x: front) {
-                cout << "//Pushing " << x << " to front" << endl;
+                cout << (verbose?"//Pushing " + to_string(x) + " to front\n":"");
                 bd.push_front(x);
             }
-            cout << "<deque size: " + std::to_string(bd.size()) + ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
     }
-    bd.printDeque();
+    if(verbose)
+        bd.printDeque();
     if(reset) {
         bd.reset();
     }
-    cout << "DEQUE PUSH #" << (count++) << " END! \n----------------------------------\n";
+    cout << (verbose?"DEQUE PUSH #" + to_string(count++) + " END! \n----------------------------------\n":"");
 }
 
 
 template<typename T>
-void deque_pop(bounded_deque<T>& bd, const int& front = 0, const int& back = 0, bool reset = false, bool reverse = false){
-    cout << "DEQUE POP #" << (count) << " BEGIN: \n";
-    bd.printDeque();
-    cout << "<deque size: " << bd.size() << ">\n";
-    cout << "<front index: " << bd.front_index() << ">\n";
+void deque_pop(bounded_deque<T>& bd, const int& front = 0, const int& back = 0,
+               bool reset = false, bool reverse = false, bool verbose = true){
+    cout << (verbose?"DEQUE POP #" + to_string(count) + " BEGIN: \n":"");
+    if(verbose)
+        bd.printDeque();
+    cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+    cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
     if(!reverse){
         if(!!front) {
             for (int i = 0; i < front; ++i) {
-                cout << "//Popping " << bd.pop_front() << " from front" << endl;
+                auto pop = bd.pop_front();
+                cout << (verbose?"//Popping " + to_string(pop) + " from front\n":"");
             }
-            cout << "<deque size: " << bd.size() << ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
         if(!!back) {
             for (int i = 0; i < back; ++i) {
-                cout << "//Popping " << bd.pop_back() << " from back" << endl;
+                auto pop = bd.pop_back();
+                cout << (verbose?"//Popping " + to_string(pop) + " from back\n":"");
             }
-            cout << "<deque size: " << bd.size() << ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
     } else {
         if(!!back) {
             for (int i = 0; i < back; ++i) {
-                cout << "//Popping " << bd.pop_back() << " from back" << endl;
+                auto pop = bd.pop_back();
+                cout << (verbose?"//Popping " + to_string(pop) + " from back\n":"");
             }
-            cout << "<deque size: " << bd.size() << ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
         if(!!front) {
             for (int i = 0; i < front; ++i) {
-                cout << "//Popping " << bd.pop_front() << " from front" << endl;
+                auto pop = bd.pop_front();
+                cout << (verbose?"//Popping " + to_string(pop) + " from front\n":"");
             }
-            cout << "<deque size: " << bd.size() << ">\n";
-            cout << "<front index: " << bd.front_index() << ">\n";
+            cout << (verbose?"<deque size: " + to_string(bd.size())  +">\n":"");
+            cout << (verbose?"<front index: " + to_string(bd.front_index()) + ">\n":"");
         }
     }
-    bd.printDeque();
+    if(verbose)
+        bd.printDeque();
     if(reset) {
         bd.reset();
     }
-    cout << "DEQUE POP #" << (count++) << " END! \n----------------------------------\n";
+    cout << (verbose?"DEQUE POP #" + to_string(count++) + " END! \n----------------------------------\n":"");
 }
 
 int main() {
@@ -118,22 +128,29 @@ int main() {
     //delete remaining 3 elements from back
     deque_pop(bd, 0,3,true);
     //push 1 front + pop 1 back;
-    deque_push(bd,{1},{}, false);
+    deque_push(bd,{1},{}, false, false, false);
     deque_pop(bd,0,1, true);
     //push 1 front + pop 1 front;
-    deque_push(bd,{1},{}, false);
+    deque_push(bd,{1},{}, false,false, false);
     deque_pop(bd,1,0, true);
     //push 1 back + pop 1 back
-    deque_push(bd,{},{1}, false);
+    deque_push(bd,{},{1}, false,false, false);
     deque_pop(bd,0,1, true);
     //push 1 back + pop 1 front
-    deque_push(bd,{},{1}, false);
+    deque_push(bd,{},{1}, false,false, false);
     deque_pop(bd,1,0, true);
-    //all push front + pop 3 front pop 2 back
+
+    //scenario push front 3 + push back 2 -> pop_front all -> make same push = full() + front index == 0
+    deque_push(bd, vector<int> {1,7,3}, vector<int> {5,9}, false,false);
+    deque_pop(bd, 4, 0, false, false, false);
+    deque_pop(bd, 1, 0, false, false, false);
     deque_push(bd, vector<int> {1,7,3}, vector<int> {5,9}, false);
-    deque_pop(bd, 3,2);
-    //all push back + pop 3 front pop 2 back
 
-
+    //scenario full deque pop 2 from both sides alternating pops and then push back 3 elements = size == 4 + front index == 2
+    deque_pop(bd,1, 0, false, false, false);
+    deque_pop(bd,0, 1, false, false, false);
+    deque_pop(bd,1, 0, false, false, false);
+    deque_pop(bd,0, 1, false, false, false);
+    deque_push(bd, {},{99,88,77});
 
 }

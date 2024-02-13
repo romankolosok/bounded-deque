@@ -82,7 +82,8 @@ public:
                 front = capacity - 1;
             }
         } else {
-            --front;
+            if(sz != 0)
+                --front;
         }
         buffer[front] = x;
         ++sz;
@@ -106,9 +107,11 @@ public:
     Object pop_front(){
         if(empty())
             throw std::out_of_range("popping from empty deque");
-        --sz;
         Object data = buffer[front];
-        front = (front+sz)%capacity;
+        --sz;
+        if(sz > 0)
+            front = (front+1)%capacity;
+
         return data;
     }
 
