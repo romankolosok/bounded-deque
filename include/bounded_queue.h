@@ -1,5 +1,7 @@
 #ifndef CSC242_SP24_PROJECT1_BOUNDED_QUEUE_H
 #define CSC242_SP24_PROJECT1_BOUNDED_QUEUE_H
+#include <iostream>
+using namespace std;
 
 template<typename Object>
 class bounded_deque{
@@ -27,29 +29,41 @@ public:
     }
 
     bounded_deque& operator=(bounded_deque && bd){
-        buffer = bd.buffer;
-        sz = bd.sz;
-        capacity = bd.capacity;
-        front = bd.front;
+        if(this != &bd) {
+            delete[] buffer;
+            buffer = bd.buffer;
+            sz = bd.sz;
+            capacity = bd.capacity;
+            front = bd.front;
 
-        bd.buffer = nullptr;
-        bd.sz = 0;
-        bd.capacity = 0;
-        bd.front = 0;
-
+            bd.buffer = nullptr;
+            bd.sz = 0;
+            bd.capacity = 0;
+            bd.front = 0;
+        }
         return *this;
     }
 
     bounded_deque& operator=(const bounded_deque& bd){
-        bounded_deque copy = bd;
-        std::swap(*this, copy);
+        if(this != &bd) {
+            bounded_deque copy = bd;
+            std::swap(*this, copy);
+        }
         return *this;
     }
 
+    void reset() {
+        sz = 0;
+        front = 0;
+    }
 
 
     int size() const{
         return sz;
+    }
+
+    int max_size() const {
+        return capacity;
     }
 
     bool empty() const {
@@ -63,7 +77,13 @@ public:
     void push_front(const Object& x){
         if(full())
             throw std::out_of_range("pushing in full deque");
-        front = (front-sz+capacity)%capacity;
+        if(front == 0){
+            if(sz != 0){
+                front = capacity - 1;
+            }
+        } else {
+            --front;
+        }
         buffer[front] = x;
         ++sz;
     }
@@ -73,35 +93,53 @@ public:
             throw std::out_of_range("pushing in full deque");
         buffer[(front+sz)%capacity] = x;
         ++sz;
-
     }
 
     Object pop_back(){
+        if(empty())
+            throw std::out_of_range("popping from empty deque");
         --sz;
         Object data = buffer[(front+sz)%capacity];
         return data;
     }
 
     Object pop_front(){
+        if(empty())
+            throw std::out_of_range("popping from empty deque");
+        --sz;
         Object data = buffer[front];
-        front = (front+1)%capacity;
+        front = (front+sz)%capacity;
         return data;
     }
 
-    int front_index(){
+    int front_index() const{
         return front;
     }
 
+    void printDeque() const{
+        if(empty()){
+            cout << "Empty deque\n";
+            return;
+        }
+        for(int i = 0; i < capacity; ++i){
+            if(i == front)
+                cout << "*" << buffer[i] << " ";
+            else
+                cout << buffer[i] << " ";
+        }
+        cout << endl;
+    };
 
-    Object& operator[](int index){
-        return buffer[index];
-    }
 
 private:
     int sz;
     int front;
     int capacity;
     Object* buffer;
+
+    Object& operator[](int index){
+        return buffer[index];
+    }
 
 };
 
