@@ -282,6 +282,14 @@ int main() {
         print_test_result(!(bd == bd2));
     }
 
+    cout << "TEST equals(==) operator, same data different front indexes: ";
+    {
+        deque_push(bd, {1,2,3,4,5}, {}, true, false, false);
+        bounded_deque<int> bd2 = bd;
+        deque_push(bd2,{1,5},{2,3,4},true,false,false);
+        print_test_result(!(bd == bd2));
+    }
+
     cout << "TEST equals(!=) operator: ";
     {
         deque_push(bd, {3, 7, 9, 33, 90}, {}, true, false, false);
