@@ -133,6 +133,20 @@ public:
         cout << endl;
     };
 
+    bool operator==(bounded_deque bd){
+        if(bd.sz == this->sz && this->front == bd.front && this->capacity == bd.capacity){
+            for(int i = this->front; i < (this->front+this->sz)%capacity; i=(i+1)%capacity){
+                if(bd[i] != this->buffer[i])
+                    return false;
+            }
+            return true;
+        } else return false;
+    }
+
+    bool operator!=(bounded_deque bd){
+        return !this->operator==(bd);
+    }
+
 
 private:
     int sz;

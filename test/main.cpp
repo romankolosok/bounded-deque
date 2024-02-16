@@ -1,9 +1,6 @@
 #include "bounded_queue.h"
 #include <vector>
 
-
-
-
 //I cannot write a directive that would work, I wrote couple of them but they fail to build the project
 //I just remove color
 void print_test_result(bool expr) {
@@ -261,6 +258,43 @@ int main() {
         print_test_result(false);
     }catch (std::out_of_range){
         print_test_result(true);
+    }
+
+    cout << "TEST equals(==) operator, with copy constructor: ";
+    {
+        deque_push(bd, {3, 7, 9, 33, 90}, {}, true, false, false);
+        bounded_deque<int> bd2(bd);
+        print_test_result(bd == bd2);
+    }
+
+    cout << "TEST equals(==) operator, with copy operator: ";
+    {
+        deque_push(bd, {3, 7, 9, 33, 90}, {}, true, false, false);
+        bounded_deque<int> bd2 = bd;
+        print_test_result(bd == bd2);
+    }
+
+    cout << "TEST equals(==) operator, not same deques: ";
+    {
+        deque_push(bd, {3, 7, 9, 33, 90}, {}, true, false, false);
+        bounded_deque<int> bd2 = bd;
+        deque_pop(bd2,1,0,false, false,false);
+        print_test_result(!(bd == bd2));
+    }
+
+    cout << "TEST equals(!=) operator: ";
+    {
+        deque_push(bd, {3, 7, 9, 33, 90}, {}, true, false, false);
+        bounded_deque<int> bd2 = bd;
+        deque_pop(bd2,1,0,false, false,false);
+        print_test_result(bd != bd2);
+    }
+
+    cout << "TEST equals(!=) operator, same deques: ";
+    {
+        deque_push(bd, {3, 7, 9, 33, 90}, {}, true, false, false);
+        bounded_deque<int> bd2 = bd;
+        print_test_result(!(bd != bd2));
     }
 
 
