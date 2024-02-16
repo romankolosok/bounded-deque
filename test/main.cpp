@@ -1,14 +1,22 @@
-#include <vector>
-#include <cassert>
-#include <windows.h>
 #include "bounded_queue.h"
+#include <vector>
+
+
+
+
+//I cannot write a directive that would work, I wrote couple of them but they fail to build the project
+//I just remove color
+void print_test_result(bool expr) {
+    if (expr) {
+        std::cout << "PASSED" << std::endl;
+    } else {
+        std::cout << "FAILED" << std::endl;
+    }
+}
 
 int count = 1;
 
-HANDLE  hConsole = GetStdHandle(STD_OUTPUT_HANDLE);;
-
-
-
+//debug functions
 template<typename T>
 void deque_push(bounded_deque<T>& bd, const vector<T>& front = {}, const vector<T>& back = {},
                 bool reset = true, bool reverse = false, bool verbose = true){
@@ -112,20 +120,8 @@ void deque_pop(bounded_deque<T>& bd, const int& front = 0, const int& back = 0,
     cout << (verbose?"DEQUE POP #" + to_string(count++) + " END! \n----------------------------------\n":"");
 }
 
-void print_test_result(bool expr){
-    if(expr){
-        SetConsoleTextAttribute(hConsole,2);
-        cout << "PASSED" << endl;
-    } else {
-        SetConsoleTextAttribute(hConsole,4);
-        cout << "FAILED" << endl;
-    }
-    SetConsoleTextAttribute(hConsole,15);
-}
-
 
 int main() {
-    SetConsoleTextAttribute(hConsole,15);
     cout << "TEST creating empty deque with capacity 5: ";
     bounded_deque<int> bd(5);
     print_test_result(bd.empty() && bd.max_size() == 5 && bd.front_index() == 0);
@@ -449,14 +445,4 @@ int main() {
         bdcpy = std::move(bdcpy);
         print_test_result(bdcpy.size() == size && bdcpy.front_index() == front && bdcpy.max_size() == capacity);
     }
-
-
-
-
-
-
-
-
-
-
 }
